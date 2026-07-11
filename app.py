@@ -77,20 +77,56 @@ if page=='Dashboard':
     st.markdown(f"<div class='shell footer'><strong>HydrogenOrg operating principle:</strong> HydrogenOrg is the open research and simulation layer. Future companies and pilot vehicles are the deployment layer.<br><br>V3 build: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}</div>",unsafe_allow_html=True)
 
 elif page in MODULES:
-    code,status,desc,url=MODULES[page]
-    st.markdown(f"<section class='shell head'><div class='kicker'>Module {code} · {status}</div><h1>{page}</h1><p>{desc}</p></section>",unsafe_allow_html=True)
-    l,r=st.columns([1.15,.85])
-    with l:
-        st.markdown('### Current purpose');st.write(desc)
-        st.markdown("<div class='note'>This module belongs to an early-stage research environment. Its outputs must not be presented as certified industrial performance.</div>",unsafe_allow_html=True)
-    with r:
-        st.markdown('### Module actions')
-        st.link_button('Open linked resource',url,width='stretch')
-        st.link_button('Technical review request',CONTACT_URL,width='stretch')
-        st.link_button('Discuss partnership',PARTNERS_URL,width='stretch')
-    if page=='Plasma Hydrogen': st.link_button('Launch live simulator',PLASMA_URL,width='stretch')
-    elif unlocked: st.success('Protected research layer unlocked. Advanced module development can be inserted here.')
-    else: st.warning('The advanced workspace for this module is reserved for the protected research layer.')
+    module_code, module_status, module_description, module_url = MODULES[page]
+
+    st.markdown(
+        f"""
+        <section class='shell head'>
+          <div class='kicker'>Module {module_code} · {module_status}</div>
+          <h1>{page}</h1>
+          <p>{module_description}</p>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    purpose_col, actions_col = st.columns([1.15, 0.85], gap='large')
+
+    with purpose_col:
+        st.markdown(
+            f"""
+            <section class='shell section'>
+              <h2>Current purpose</h2>
+              <p class='intro'>{module_description}</p>
+              <div class='note'>
+                This module belongs to an early-stage research environment.
+                Its outputs must not be presented as certified industrial performance.
+              </div>
+            </section>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with actions_col:
+        st.markdown(
+            """
+            <section class='shell section'>
+              <h2>Module actions</h2>
+              <p class='intro'>Open the related public resource or start a qualified discussion.</p>
+            </section>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.link_button('Open linked resource', module_url, width='stretch')
+        st.link_button('Technical review request', CONTACT_URL, width='stretch')
+        st.link_button('Discuss partnership', PARTNERS_URL, width='stretch')
+
+    if page == 'Plasma Hydrogen':
+        st.link_button('Launch live simulator', PLASMA_URL, width='stretch')
+    elif unlocked:
+        st.success('Protected research layer unlocked. Advanced module development can be inserted here.')
+    else:
+        st.warning('The advanced workspace for this module is reserved for the protected research layer.')
 
 elif page=='Reports & Validation':
     st.markdown("<section class='shell head'><div class='kicker'>Evidence Management</div><h1>Reports & Validation</h1><p>Organize assumptions, model versions, expert comments, measurement requirements and pilot-readiness criteria.</p></section>",unsafe_allow_html=True)
